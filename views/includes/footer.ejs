@@ -1,16 +1,77 @@
+<style>
+  footer {
+    background-color: #121212 !important;
+    border-top: 1px solid #2a2a2a;
+    padding: 25px 0;
+    margin-top: auto;
+    font-family: sans-serif;
+  }
+
+  .f-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    color: #d0d0d0;
+  }
+
+  /* Social Icons */
+  .f-info-socials {
+    display: flex;
+    gap: 18px;
+    font-size: 1.4rem;
+  }
+
+  .f-info-socials i {
+    color: #b08753; /* Gold Accent */
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .f-info-socials i:hover {
+    color: #e0b374;
+    transform: translateY(-3px);
+  }
+
+  /* Brand Copyright Text */
+  .f-info-brand {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer Links */
+  .f-info-links {
+    display: flex;
+    gap: 15px;
+  }
+
+  .f-info-links a {
+    color: #d0d0d0;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+  }
+
+  .f-info-links a:hover {
+    color: #b08753; /* Gold Hover */
+    text-decoration: underline;
+  }
+</style>
+
 <footer>
     <div class="f-info">
         <div class="f-info-socials">
             <i class="fa-brands fa-square-facebook"></i>
             <i class="fa-brands fa-square-instagram"></i>
             <i class="fa-brands fa-linkedin"></i>
-
         </div>
-        <div class="f-info-brand">&copy;Wanderlust Private Limited</div>
+        <div class="f-info-brand">&copy; Wanderlust Private Limited</div>
         <div class="f-info-links">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>
-
         </div>
     </div>
 </footer>

@@ -1,37 +1,252 @@
-  <% layout("/layouts/boilerplate") %>
-  <br>
+ <% layout("/layouts/boilerplate") %>
 
-    <h3>All Listing</h3>
-    <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-1">
- <% for(let listing of allListings) { %>
- 
+<style>
+  :root {
+    --bg-dark: #121212;
+    --card-dark: #1e1e1e;
+    --accent-gold: #b08753;
+    --accent-gold-hover: #967040;
+    --text-light: #ffffff;
+    --text-muted: #d0d0d0;
+    --border-color: #2a2a2a;
+  }
 
-    <a href="/listings/<%= listing._id %>"class="listing-link">
-       <br>
-    <div class="card col listing-card" >
-  <img 
-  src="<%= listing.image.url %>" 
-  class="card-img-top"
-   alt="listing_image"
-   style="height: 20rem"/>
-   <div class="card-img-overlay"></div>
+  body {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-light);
+    font-family: 'Georgia', serif;
+  }
 
-  <div class="card-body">
-    <!-- <h5 class="card-title">Card title</h5> -->
-    <p class="card-text">
-        <b><%= listing.title %> </b><br/>
-      ₹ <%= Number(listing.price).toLocaleString("en-IN") %> / night 
+  /* Spacing from navbar */
+  .main-content-wrapper {
+    margin-top: 3.5rem !important;
+    padding-top: 0.5rem;
+  }
 
-    </p>
-    <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
-  </div>
-</div>
-</a>
- <% } %>
+  .sub-title-tag {
+    color: var(--accent-gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: sans-serif;
+    font-weight: 600;
+  }
+
+  .main-heading {
+    font-size: 2.2rem;
+    color: var(--text-light);
+    font-weight: normal;
+  }
+
+  /* Luxury Dark Card Styling */
+  .luxury-card {
+    background: var(--card-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .luxury-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    border-color: var(--accent-gold);
+  }
+
+  .card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .badge-category {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background-color: var(--accent-gold);
+    color: #000000;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  .card-body-custom {
+    padding: 18px;
+  }
+
+  .price-rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .price-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--accent-gold);
+    font-family: sans-serif;
+  }
+
+  .price-text span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: normal;
+  }
+
+  .rating-text {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-family: sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+  }
+
+  .rating-text i {
+    color: #f39c12;
+  }
+
+  .room-title {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-family: 'Georgia', serif;
+  }
+
+  .features-row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: sans-serif;
+  }
+
+  .feature-item i {
+    color: var(--accent-gold);
+    margin-right: 4px;
+  }
+
+  .features-banner-bar {
+    background-color: var(--card-dark);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    padding: 18px 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-family: sans-serif;
+    font-size: 14px;
+    margin-top: 40px;
+  }
+
+  .star-icon-divider {
+    color: var(--accent-gold);
+    font-size: 10px;
+  }
+
+  .btn-create {
+    background-color: var(--accent-gold);
+    color: #000000;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-family: sans-serif;
+    font-size: 14px;
+    transition: background 0.3s ease;
+  }
+
+  .btn-create:hover {
+    background-color: var(--accent-gold-hover);
+    color: #000000;
+  }
+</style>
+
+<div class="container main-content-wrapper mb-5">
+
+  <!-- Header Section -->
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+      <span class="sub-title-tag">ROOMS & SUITES</span>
+      <h2 class="main-heading m-0">Luxury Rooms & Suites</h2>
     </div>
+    <a href="/listings/new" class="btn btn-create text-decoration-none">
+      <i class="fa-solid fa-plus me-2"></i>Create New Listing
+    </a>
+  </div>
 
+  <!-- Listings Grid -->
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 g-4">
+    <% for(let listing of allListings) { %>
+      <div class="col">
+        <a href="/listings/<%= listing._id %>" class="text-decoration-none">
+          <div class="luxury-card h-100">
+            
+            <!-- Image & Badge Container -->
+            <div class="card-img-wrapper">
+              <img 
+                src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80' %>" 
+                alt="<%= listing.title %>"
+              >
+              <span class="badge-category"><%= listing.category || "Luxury Room" %></span>
+            </div>
 
-    
+            <!-- Card Body Content -->
+            <div class="card-body-custom">
+              
+              <!-- Price & Rating Row -->
+              <div class="price-rating-row">
+                <div class="price-text">
+                  ₹ <%= listing.price ? Number(listing.price).toLocaleString("en-IN") : "N/A" %> <span>/ night</span>
+                </div>
+                <div class="rating-text">
+                  <i class="fa-solid fa-star"></i> <%= listing.rating || '4.9' %>
+                </div>
+              </div>
 
-    
- 
+              <!-- Title -->
+              <h3 class="room-title text-truncate"><%= listing.title %></h3>
+
+              <!-- Features / Amenities Row -->
+              <div class="features-row">
+                <div class="feature-item"><i class="fa-solid fa-bed"></i> <%= listing.beds || 1 %> Bed</div>
+                <div class="feature-item"><i class="fa-solid fa-bath"></i> <%= listing.baths || 1 %> Bath</div>
+                <div class="feature-item"><i class="fa-solid fa-vector-square"></i> <%= listing.area || '350 sqft' %></div>
+              </div>
+
+            </div>
+          </div>
+        </a>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Bottom Highlight Feature Banner -->
+  <div class="features-banner-bar">
+    <div class="banner-item"><i class="fa-solid fa-utensils me-2 text-warning"></i>Breakfast Included</div>
+    <i class="fa-solid fa-star-of-life star-icon-divider"></i>
+    <div class="banner-item"><i class="fa-solid fa-person-swimming me-2 text-warning"></i>Swimming Pool</div>
+    <i class="fa-solid fa-star-of-life star-icon-divider"></i>
+    <div class="banner-item"><i class="fa-solid fa-wifi me-2 text-warning"></i>High Speed Wifi</div>
+    <i class="fa-solid fa-star-of-life star-icon-divider"></i>
+    <div class="banner-item"><i class="fa-solid fa-spa me-2 text-warning"></i>Spa & Wellness</div>
+  </div>
+
+</div>

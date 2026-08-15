@@ -1,155 +1,422 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>shilvi</title>
-</head>
-<body>
-    <h3>Listing Details :</h3>
-    <ul>
-      /Edit this Listing</a> -->
-    <!-- <br><br>
-    <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE">
-        <button>Delete this listing</button>
-    </form>
-</body>
-<!-- </html>  -->
+<% layout("/layouts/boilerplate") %>
 
+<style>
+  :root {
+    --bg-dark: #121212;
+    --card-dark: #1e1e1e;
+    --accent-gold: #c89d66;
+    --accent-gold-hover: #b08753;
+    --text-light: #ffffff;      /* Pure white for high contrast */
+    --text-muted: #d0d0d0;      /* Brighter grey for easy reading */
+    --border-color: #2a2a2a;
+    --input-bg: #282828;
+  }
 
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>shilvi</title>
-</head>
-<body>
+  body {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-light);
+    font-family: 'Georgia', serif;
+  }
 
-<h3>Listing Details :</h3>
+  /* Navbar ke niche se list start hone ki spacing */
+  .main-wrapper {
+    margin-top: 3.5rem !important;
+    padding-top: 0.5rem;
+  }
 
-<ul>
-    <li><%= listing.title %></li>
-    <li><%= listing.description %></li>
-    <li>₹ <%= listing.price.toLocaleString("en-IN") %></li>
-    <li><%= listing.location %></li>
-    <li><%= listing.country %></li>
-</ul>
+  /* Gallery Grid Layout */
+  .gallery-container {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 15px;
+  }
 
-<a href="/listings/<%= listing._id %>/edit">Edit this Listing</a>
+  .thumb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
 
-<br><br>
+  .thumb-img {
+    width: 100%;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+  }
 
-<form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-    <button>Delete this listing</button>
-</form>
+  .thumb-img:hover, .thumb-img.active {
+    opacity: 1;
+    border-color: var(--accent-gold);
+  }
 
-</body>
-</html> -->
- <% layout("/layouts/boilerplate") %>
- <div class="row mt-3">
-        <div class="col-8 offset-2">
-            <h3> Listing Details :</h3>
-            <br><br>
+  .main-img-box {
+    width: 100%;
+    height: 380px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
 
-    
-        <!-- <img src="<%= listing.image %>"  alt="listing_image"> -->
-   
-    <h2><a href="/listings">⬅</a> 
-         <%= listing.title %></h2>
+  .main-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
-    <!-- Image safe render -->
-     <div class="card col-6 offset-2 show-card listing-card">
-    <% if(listing.image && listing.image.url) { %>
-        <img 
-          src="<%= listing.image.url %>" class="card-img-top show-img"
-          alt="listing image" 
-          width="400"
-        >
-        
-    <% } else { %>
-        <p>No image available</p>
-    <% } %>
+  /* Dark Luxury Card */
+  .dark-card {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .title-gold {
+    color: var(--accent-gold);
+    font-family: sans-serif;
+    letter-spacing: 1.5px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .price-text {
+    font-size: 1.6rem;
+    color: var(--accent-gold);
+    font-weight: bold;
+    font-family: sans-serif;
+  }
+
+  .price-text span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: normal;
+  }
+
+  /* Amenities Grid */
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .amenity-item {
+    background-color: #252525;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    color: #ffffff;
+  }
+
+  .amenity-item i {
+    color: var(--accent-gold);
+  }
+
+  /* Form Controls */
+  .dark-input {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: #ffffff !important;
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+
+  .dark-input::placeholder {
+    color: #888888;
+  }
+
+  .dark-input:focus {
+    background-color: var(--input-bg);
+    color: #ffffff;
+    border-color: var(--accent-gold);
+    box-shadow: none;
+  }
+
+  .btn-gold {
+    background-color: var(--accent-gold);
+    color: #000;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    transition: background 0.3s ease;
+    font-family: sans-serif;
+  }
+
+  .btn-gold:hover {
+    background-color: var(--accent-gold-hover);
+    color: #000;
+  }
+
+  .btn-outline-gold {
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    background: transparent;
+    border-radius: 6px;
+    padding: 10px 18px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-gold:hover {
+    background-color: var(--accent-gold);
+    color: #000;
+  }
+
+  /* Review Box */
+  .review-card {
+    background: #252525;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+  }
+
+  /* Interactive Star Rating Input */
+  .star-rating-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 6px;
+  }
+
+  .star-rating-input input {
+    display: none;
+  }
+
+  .star-rating-input label {
+    font-size: 1.6rem;
+    color: #444444;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out, transform 0.1s ease;
+  }
+
+  .star-rating-input label:hover,
+  .star-rating-input label:hover ~ label {
+    color: var(--accent-gold);
+  }
+
+  .star-rating-input input:checked ~ label {
+    color: var(--accent-gold);
+  }
+
+  .star-rating-input label:active {
+    transform: scale(1.2);
+  }
+</style>
+
+<div class="container main-wrapper mb-5">
+  
+  <!-- Top Navigation Header -->
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <a href="/listings" class="btn btn-outline-gold rounded-circle p-2 px-3">
+      <i class="fa-solid fa-arrow-left"></i>
+    </a>
+    <div>
+      <span class="title-gold">ROOM DETAILS</span>
+      <h2 class="text-white m-0"><%= listing.title %></h2>
     </div>
-<div class="show-details">
-    <ul>
-        <li><strong>Description:</strong> <%= listing.description %></li>
+  </div>
 
-        <!-- PRICE FIX -->
-        <li>
-          <strong>Price:</strong>
-          ₹ <%= listing.price 
-                ? Number(listing.price).toLocaleString("en-IN") 
-                : "N/A" %>
-        </li>
+  <div class="row g-4">
 
-        <li><strong>Location:</strong> <%= listing.location %></li>
-        <li><strong>Country:</strong> <%= listing.country %></li>
-    </ul>
-</div>
-
-   <div class="show-btn">
-    <a href="/listings/<%= listing._id %>/edit"class="btn btn-dark">Edit</a>
-    <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE">
-        <button class="btn btn-trash"><i class="fa-solid fa-trash"></i></button>
-    </form>
-</div>
-<div class="col-8 offset-3">
-    <hr>
-    <h4>Leave a Review</h4>
-    <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
-        <div class="mb-3 mt-3">
-        <label for="rating">Rating</label>
-        <input type="range" min="1" max="5" id="rating" name="review[rating]">
+    <!-- Left Column: Gallery, Specs, Overview, Amenities & House Rules -->
+    <div class="col-lg-8">
+      
+      <!-- Image Gallery -->
+      <div class="gallery-container mb-4">
+        <div class="thumb-list">
+          <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1618773928121-c32242e63f39' %>" class="thumb-img active" alt="thumb">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427" class="thumb-img" alt="thumb">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b" class="thumb-img" alt="thumb">
         </div>
-        <div class="mb-3 mt-3">
-            <label for="comment">Comment</label>
-            <textarea name="review[comment]" id="comment" cols="30" rows="5"></textarea>
-            <div class="invalid-feedback">please submit some comments for review</div>
-        </div>
-        <button class="btn btn-outline-dark">Submit</button>
-    </form>
-    <hr>
-    <!-- <P><b>All Reviews</b></P>
-    <ul>
-    <% for(review of listing.reviews) { %>
-        <div class="card col-md-4 mb-3">
-             <div class="card-body">
-    <h5 class="card-title">Review</h5>
-    <p class="card-text"><%= review.comment %></p>
-     <p class="card-text"><%= review.rating %> stars</p>
- 
-    </div>
-     <form class="mb-3"method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" >
-        <button class="btn btn-sm btn-dark">Delete</button>
-     </form>
- </div>
-    </div>
-        <% } %>
- 
-    
-</div> -->
-<h4 class="mt-4">All Reviews</h4>
-
-<div class="row">
-  <% for (let review of listing.reviews) { %>
-    <div class="col-md-4 mb-3">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <h5 class="card-title">Review</h5>
-          <p class="card-text"><%= review.comment %></p>
-          <p class="card-text">
-  <% for(let i = 0; i < review.rating; i++) { %>⭐<% } %>
-</p>
-
-
-          <form method="POST"
-            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
-            <button class="btn btn-sm ">Delete</button>
-          </form>
+        <div class="main-img-box">
+          <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1618773928121-c32242e63f39' %>" alt="<%= listing.title %>">
         </div>
       </div>
-    </div>
-  <% } %>
-</div>
-<br>
 
+      <!-- Room Header Info Box -->
+      <div class="dark-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+          <h2 class="m-0 text-white"><%= listing.title %></h2>
+          <span class="badge bg-warning text-dark px-3 py-2"><i class="fa-solid fa-star me-1"></i> <%= listing.rating || '4.9' %> (245 Reviews)</span>
+        </div>
+        
+        <!-- Location Text -->
+        <p class="mb-3 font-sans" style="color: #f1f1f1; font-size: 0.95rem;">
+          <i class="fa-solid fa-location-dot text-danger me-1"></i> 
+          <strong><%= listing.location %>, <%= listing.country %></strong>
+        </p>
+        
+        <div class="price-text mb-3">
+          ₹ <%= listing.price ? Number(listing.price).toLocaleString("en-IN") : "N/A" %> <span style="color: #b0b0b0;">/ night</span>
+        </div>
+
+        <div class="d-flex gap-4 pt-3 border-top border-secondary font-sans" style="color: #e0e0e0; font-size: 0.9rem;">
+          <span><i class="fa-solid fa-bed text-warning me-1"></i> <%= listing.beds || 1 %> Bed</span>
+          <span><i class="fa-solid fa-bath text-warning me-1"></i> <%= listing.baths || 1 %> Bath</span>
+          <span><i class="fa-solid fa-vector-square text-warning me-1"></i> <%= listing.area || '350 sqft' %></span>
+          <span><i class="fa-solid fa-user-group text-warning me-1"></i> 2 Guests</span>
+        </div>
+      </div>
+
+      <!-- Overview / Description -->
+      <div class="dark-card">
+        <span class="title-gold">Overview</span>
+        <h4 class="text-white mt-1 mb-3">About this destination</h4>
+        <p class="leading-relaxed" style="font-family: sans-serif; font-size: 1rem; color: #e0e0e0; line-height: 1.6;">
+          <%= listing.description %>
+        </p>
+      </div>
+
+      <!-- Room Amenities -->
+      <div class="dark-card">
+        <span class="title-gold">Amenities</span>
+        <h4 class="text-white mt-1 mb-3">Room Features</h4>
+        
+        <div class="amenities-grid">
+          <div class="amenity-item"><i class="fa-solid fa-wind"></i> Air Conditioning</div>
+          <div class="amenity-item"><i class="fa-solid fa-tv"></i> Flat-Screen TV</div>
+          <div class="amenity-item"><i class="fa-solid fa-wifi"></i> High-Speed Wi-Fi</div>
+          <div class="amenity-item"><i class="fa-solid fa-vault"></i> Electronic Safe</div>
+          <div class="amenity-item"><i class="fa-solid fa-music"></i> Sound System</div>
+          <div class="amenity-item"><i class="fa-solid fa-hot-tub-person"></i> Bathtub</div>
+        </div>
+      </div>
+
+      <!-- Booking Rules -->
+      <div class="dark-card">
+        <span class="title-gold">House Rules</span>
+        <h4 class="text-white mt-1 mb-3">Booking Rules</h4>
+        
+        <div class="row g-3 font-sans" style="font-size: 0.92rem; color: #d0d0d0;">
+          <div class="col-md-6">
+            <h6 class="text-white mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i>Check In</h6>
+            <p class="m-0">Check-in time starts at 2:00 PM. Early check-in subject to availability.</p>
+          </div>
+          <div class="col-md-6">
+            <h6 class="text-white mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i>Check Out</h6>
+            <p class="m-0">Check-out time is 11:00 AM. Late check-out may incur additional fees.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="dark-card">
+        <span class="title-gold">Feedback</span>
+        <h4 class="text-white mt-1 mb-4"><i class="fa-solid fa-star text-warning me-2"></i>Leave a Review</h4>
+        
+        <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation mb-4">
+          
+          <!-- Interactive 5 Star Selection -->
+          <div class="mb-3">
+            <label class="form-label d-block" style="color: #f0f0f0; font-weight: 500;">Rating</label>
+            <div class="star-rating-input">
+              <input type="radio" id="star5" name="review[rating]" value="5" required />
+              <label for="star5" title="5 Stars"><i class="fa-solid fa-star"></i></label>
+
+              <input type="radio" id="star4" name="review[rating]" value="4" />
+              <label for="star4" title="4 Stars"><i class="fa-solid fa-star"></i></label>
+
+              <input type="radio" id="star3" name="review[rating]" value="3" />
+              <label for="star3" title="3 Stars"><i class="fa-solid fa-star"></i></label>
+
+              <input type="radio" id="star2" name="review[rating]" value="2" />
+              <label for="star2" title="2 Stars"><i class="fa-solid fa-star"></i></label>
+
+              <input type="radio" id="star1" name="review[rating]" value="1" />
+              <label for="star1" title="1 Star"><i class="fa-solid fa-star"></i></label>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="comment" class="form-label" style="color: #f0f0f0; font-weight: 500;">Comment</label>
+            <textarea name="review[comment]" id="comment" rows="3" class="form-control dark-input" required placeholder="Write your experience..."></textarea>
+            <div class="invalid-feedback">Please submit comments for your review.</div>
+          </div>
+
+          <button class="btn btn-gold">Submit Review</button>
+        </form>
+
+        <hr class="border-secondary my-4">
+
+        <h5 class="text-white mb-3">All Reviews</h5>
+        <div class="row g-3">
+          <% for (let review of listing.reviews) { %>
+            <div class="col-md-6">
+              <div class="review-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="text-warning">
+                    <% for(let i = 0; i < review.rating; i++) { %>★<% } %>
+                  </span>
+                  <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                    <button class="btn btn-sm text-danger border-0 p-0">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </form>
+                </div>
+                <p class="m-0 small" style="font-family: sans-serif; color: #d0d0d0;"><%= review.comment %></p>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Sidebar: Booking Form & Manage Section -->
+    <div class="col-lg-4">
+      <div class="dark-card sticky-top" style="top: 20px;">
+        <span class="title-gold">Reservation</span>
+        <h3 class="text-white mb-4 mt-1">Book Room</h3>
+        
+        <form class="d-flex flex-column gap-3">
+          <div>
+            <label class="form-label small mb-1" style="color: #f0f0f0; font-weight: 500;">Your Name *</label>
+            <input type="text" class="form-control dark-input" placeholder="Ex. John Doe">
+          </div>
+          <div>
+            <label class="form-label small mb-1" style="color: #f0f0f0; font-weight: 500;">Phone Number *</label>
+            <input type="tel" class="form-control dark-input" placeholder="Enter Phone Number">
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label small mb-1" style="color: #f0f0f0; font-weight: 500;">Check-in *</label>
+              <input type="date" class="form-control dark-input">
+            </div>
+            <div class="col-6">
+              <label class="form-label small mb-1" style="color: #f0f0f0; font-weight: 500;">Check-out *</label>
+              <input type="date" class="form-control dark-input">
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold w-100 mt-2">Book Now</button>
+        </form>
+
+        <hr class="border-secondary my-4">
+
+        <!-- Manage Listing Section -->
+        <h6 class="text-white mb-3">Manage Listing</h6>
+        <div class="d-flex flex-column gap-2">
+          <a href="/listings/<%= listing._id %>/edit" class="btn btn-outline-gold w-100 text-center text-decoration-none">
+            <i class="fa-solid fa-pen-to-square me-2"></i>Edit Listing
+          </a>
+          <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="w-100">
+            <button class="btn btn-outline-danger w-100">
+              <i class="fa-solid fa-trash me-2"></i>Delete Listing
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

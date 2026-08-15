@@ -1,132 +1,206 @@
- <!-- <% layout("/layouts/boilerplate") %>
-<div class="home-page" >
- <div class="home-txt"><i>WanderLust &#10047</i></div>
- <br>
- <div class="home-card home-card-1">
-  <div class="card-txt">
-  <p><B>🏔️ WanderLust</B><br>
-Where every journey begins with a dream.
-Discover hidden gems,<br>
- breathtaking landscapes, and stories waiting to be lived.</p></div>
-   <div class="img-1"></div>
- </div>
-    <br>
-    <div class="home-card"></div>
-    <br>
-    <div class="home-card"></div>
-</div>  -->
-<% layout("/layouts/boilerplate") %>
+ <% layout("/layouts/boilerplate") %>
 
-<div class="home-page">
-  <div class="home-txt">
-  <i>WanderLust &#10047;</i>
-</div>
- <!-- HERO / WANDERLUST SECTION -->
-  <div class="hero-div">
-  <section class="hero-section">
-    <div class="hero-box">
+<div class="landing-page luxury-theme">
 
-      <!-- LEFT TEXT -->
-      <div class="hero-text">
+  <!-- HERO SECTION -->
+  <section class="luxury-hero">
+    <div class="luxury-hero-overlay d-flex flex-column justify-content-center align-items-center text-center px-3">
+      <span class="gold-subtitle text-uppercase mb-2">★ ★ ★ ★ ★ Luxury Hotel & Resort</span>
+      <h1 class="hero-title fw-bold text-white mb-3">THE BEST LUXURY HOTEL<br>IN CALIFORNIA</h1>
+      <a href="/listings" class="btn btn-gold-outline mb-5">DISCOVER MORE</a>
+
+      <!-- BOOKING FILTER BAR -->
+      <div class="booking-bar shadow-lg">
+        <form action="/listings" method="GET" class="row g-2 align-items-center m-0">
+          <div class="col-md-3 col-6 border-end-custom">
+            <label class="booking-label">Check In</label>
+            <input type="date" class="form-control booking-input">
+          </div>
+          <div class="col-md-3 col-6 border-end-custom">
+            <label class="booking-label">Check Out</label>
+            <input type="date" class="form-control booking-input">
+          </div>
+          <div class="col-md-2 col-6 border-end-custom">
+            <label class="booking-label">Rooms</label>
+            <select class="form-select booking-input">
+              <option>01 Room</option>
+              <option>02 Rooms</option>
+              <option>03 Rooms</option>
+            </select>
+          </div>
+          <div class="col-md-2 col-6 border-end-custom">
+            <label class="booking-label">Guests</label>
+            <select class="form-select booking-input">
+              <option>01 Adult, 0 Child</option>
+              <option>02 Adults, 0 Child</option>
+              <option>02 Adults, 02 Children</option>
+            </select>
+          </div>
+          <div class="col-md-2 col-12">
+            <button type="submit" class="btn btn-gold w-100 py-2">BOOK NOW</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS & SUITES SECTION -->
+  <section class="rooms-section py-5">
+    <div class="container text-center py-4">
+      <span class="gold-subtitle text-uppercase">ROYELLA'S ROOMS & SUITES</span>
+      <p class="section-desc mx-auto mb-5">Proactively morph optimal infrastructures rather than accurate expertise. Intrinsically progressive resources rather than resource-leveling.</p>
+
+      <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 g-4">
         
-        <p>
-          <b>WanderLust🏔️</b><br>
-          Where every journey begins with a dream.<br>
-          Discover hidden gems,<br>
-          breathtaking landscapes, and stories waiting to be lived.
-        </p>
-       <a href="/listings">
-  <button class="visit-btn">Visit Web</button>
-</a>
-
-      </div>
-
-      <!-- RIGHT IMAGE SWIPER -->
-      <!-- RIGHT IMAGE SWIPER (NO JS)
-<div class="hero-slider">
-  <div class="slider-track">
-
-    <div class="slide">
-      <img src="data:image/jpeg;base64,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" alt="">
-    </div>
-
-    <div class="slide">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_UcbzOVEtzpiThlTe9udnaG2pOL1GIYXnTw&s" alt="">
-    </div>
-
-    <div class="slide">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW9h4fU35Nb2lGTCcT-GS1pVkWd5gqV0yegw&s" alt="">
-    </div>
-
-  </div>
-</div> -->
-<!-- Swiper CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
-
-<div class="hero-right">
-  <div class="swiper mySwiper">
-    <div class="swiper-wrapper">
-
-      <div class="swiper-slide">
-        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
-      </div>
-
-      <div class="swiper-slide">
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
-      </div>
-
-      <div class="swiper-slide">
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- Swiper JS -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="/js/script.js"></script>
- 
-
-        <div class="slider-dots">
-          <span onclick="changeImg(0)"></span>
-          <span onclick="changeImg(1)"></span>
-          <span onclick="changeImg(2)"></span>
+        <!-- Room Card 1 -->
+        <div class="col">
+          <div class="room-card h-100">
+            <div class="room-img-wrapper">
+              <span class="badge badge-gold">$120 / NIGHT</span>
+              <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Deluxe Family Room">
+            </div>
+            <div class="room-details text-start p-4">
+              <small class="gold-text text-uppercase fw-semibold">LUXURY ROOM</small>
+              <h4 class="text-white fw-bold my-2">Deluxe Family Rooms</h4>
+              <p class="text-muted fs-7">Size: 450 Sq.Ft / Rooms</p>
+              <hr class="border-gold opacity-25">
+              <div class="d-flex justify-content-between align-items-center text-muted fs-7">
+                <span><i class="fa-solid fa-bed me-1 gold-text"></i> 2 King Bed</span>
+                <span class="gold-text">★ ★ ★ ★ ★</span>
+              </div>
+            </div>
+          </div>
         </div>
-      
 
-    
-  </section>
-  </div>
+        <!-- Room Card 2 -->
+        <div class="col">
+          <div class="room-card h-100">
+            <div class="room-img-wrapper">
+              <span class="badge badge-gold">$150 / NIGHT</span>
+              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Double Suite Rooms">
+            </div>
+            <div class="room-details text-start p-4">
+              <small class="gold-text text-uppercase fw-semibold">LUXURY ROOM</small>
+              <h4 class="text-white fw-bold my-2">Double Suite Rooms</h4>
+              <p class="text-muted fs-7">Size: 520 Sq.Ft / Rooms</p>
+              <hr class="border-gold opacity-25">
+              <div class="d-flex justify-content-between align-items-center text-muted fs-7">
+                <span><i class="fa-solid fa-bed me-1 gold-text"></i> 2 King Bed</span>
+                <span class="gold-text">★ ★ ★ ★ ★</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  <!-- CUSTOMER REVIEW (WHITE BG) -->
-  <section class="review-section">
-    <h2>Customer Review</h2>
-    <div class="review-card">
-    
-    <div class="review-img">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYbn8ri6OSNfLhlNoZ8c0jbCH_qKhHPvU_MA&s" alt="customer">
+        <!-- Room Card 3 -->
+        <div class="col">
+          <div class="room-card h-100">
+            <div class="room-img-wrapper">
+              <span class="badge badge-gold">$200 / NIGHT</span>
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Superior Bed Rooms">
+            </div>
+            <div class="room-details text-start p-4">
+              <small class="gold-text text-uppercase fw-semibold">LUXURY ROOM</small>
+              <h4 class="text-white fw-bold my-2">Superior Bed Rooms</h4>
+              <p class="text-muted fs-7">Size: 600 Sq.Ft / Rooms</p>
+              <hr class="border-gold opacity-25">
+              <div class="d-flex justify-content-between align-items-center text-muted fs-7">
+                <span><i class="fa-solid fa-bed me-1 gold-text"></i> 2 King Bed</span>
+                <span class="gold-text">★ ★ ★ ★ ★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
+  </section>
 
-    <div class="stars">⭐⭐⭐⭐⭐</div>
+  <!-- ABOUT / STATS SECTION -->
+  <section class="about-luxury py-5">
+    <div class="container my-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="about-img-box position-relative">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-3" alt="Hotel Interior">
+            <div class="gold-badge-floating">
+              <i class="fa-solid fa-crown fs-2"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <small class="gold-subtitle">LUXURY HOTEL AND RESORT</small>
+          <h2 class="text-white fw-bold my-3 display-6">LUXURY BEST HOTEL IN CITY<br>CALIFORNIA, USA</h2>
+          <p class="text-muted leading-relaxed">
+            Rapidly build cross-platform intellectual capital after marketing models. Appropriately create interactive infrastructures after end-to-end services.
+          </p>
 
-    <p class="review-text">
-      Amazing experience! Stay was comfortable and service was excellent.
-    </p>
+          <div class="row g-4 my-3 text-center text-md-start">
+            <div class="col-4">
+              <h2 class="gold-text fw-bold m-0">250+</h2>
+              <small class="text-muted fs-7">Luxury Rooms</small>
+            </div>
+            <div class="col-4">
+              <h2 class="gold-text fw-bold m-0">4.9</h2>
+              <small class="text-muted fs-7">Customer Rating</small>
+            </div>
+            <div class="col-4">
+              <h2 class="gold-text fw-bold m-0">12k+</h2>
+              <small class="text-muted fs-7">Happy Customers</small>
+            </div>
+          </div>
 
-  </div>
-</section>
+          <a href="/listings" class="btn btn-gold mt-3 px-4 py-2">READ MORE</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    
+  <!-- HOTEL FACILITIES SECTION -->
+  <section class="facilities-section py-5">
+    <div class="container text-center py-4">
+      <h2 class="text-white fw-bold mb-2">HOTEL'S FACILITIES</h2>
+      <p class="section-desc mx-auto mb-5">Proactively morph optimal infrastructures rather than accurate expertise. Intrinsically progressive resources.</p>
 
-  <!-- TRAVEL TIME (IMAGE BG) -->
-  <section class="travel-section">
-    <h2>Travel Time</h2>
-    <p>Every journey adds a new story, every place leaves a mark, and every moment becomes a memory worth keeping. From peaceful mornings in the mountains to colorful streets full of life, travel teaches us to slow down, breathe deeper, and live more fully. Pack your bags, follow your heart, and let the world surprise you — because the best memories are made when you choose to wander. ✈️✨</p>
+      <div class="row row-cols-lg-6 row-cols-md-3 row-cols-2 g-3">
+        <div class="col">
+          <div class="facility-card p-4">
+            <i class="fa-solid fa-bell-concierge facility-icon"></i>
+            <p class="text-white fs-7 m-0 mt-3">Room Service</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="facility-card p-4">
+            <i class="fa-solid fa-wifi facility-icon"></i>
+            <p class="text-white fs-7 m-0 mt-3">Wi-Fi Internet</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="facility-card p-4">
+            <i class="fa-solid fa-key facility-icon"></i>
+            <p class="text-white fs-7 m-0 mt-3">Smart Key</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="facility-card p-4">
+            <i class="fa-solid fa-square-parking facility-icon"></i>
+            <p class="text-white fs-7 m-0 mt-3">Free Parking</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="facility-card p-4">
+            <i class="fa-solid fa-person-swimming facility-icon"></i>
+            <p class="text-white fs-7 m-0 mt-3">Swimming Pool</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="facility-card p-4">
+            <i class="fa-solid fa-utensils facility-icon"></i>
+            <p class="text-white fs-7 m-0 mt-3">Restaurant</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
 </div>
-
-
-
-
