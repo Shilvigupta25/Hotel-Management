@@ -1,4 +1,244 @@
- <% layout("/layouts/boilerplate") %>
+<% layout("/layouts/boilerplate") %>
+
+<!-- Google Fonts: Elegant Luxury Serif & Clean Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-dark: #121212;
+    --card-dark: #1e1e1e;
+    --accent-gold: #b08753;
+    --accent-gold-hover: #967040;
+    --text-light: #ffffff;
+    --text-muted: #d0d0d0;
+    --border-color: #2a2a2a;
+    --input-bg: #242424;
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Montserrat', sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-light);
+    font-family: var(--font-body);
+  }
+
+  /* Headings Typography */
+  h1, h2, h3, h4, .hero-title, .gold-subtitle {
+    font-family: var(--font-heading);
+  }
+
+  /* Hero Section */
+  .luxury-hero {
+    position: relative;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .luxury-hero-overlay {
+    width: 100%;
+    padding: 60px 15px;
+  }
+
+  .gold-subtitle {
+    color: var(--accent-gold);
+    letter-spacing: 3px;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .hero-title {
+    font-size: 3.4rem;
+    letter-spacing: 2px;
+    line-height: 1.2;
+  }
+
+  .btn-gold-outline {
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    background: transparent;
+    padding: 12px 28px;
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-gold-outline:hover {
+    background-color: var(--accent-gold);
+    color: #000000;
+  }
+
+  /* Booking Filter Bar */
+  .booking-bar {
+    background: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    max-width: 1050px;
+  }
+
+  /* Date / Inputs / Labels Typography Fix */
+  .booking-label {
+    font-size: 0.78rem;
+    color: #f0f0f0;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-body);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .booking-input {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: #ffffff !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.85rem !important;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Inverted calendar icon for date picker */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(100%) saturate(300%) hue-rotate(350deg);
+    cursor: pointer;
+  }
+
+  .booking-input:focus {
+    border-color: var(--accent-gold) !important;
+    box-shadow: none !important;
+  }
+
+  .btn-gold {
+    background-color: var(--accent-gold);
+    color: #000000;
+    font-weight: 700;
+    border: none;
+    font-family: var(--font-body);
+    letter-spacing: 1.5px;
+    font-size: 0.85rem;
+    padding: 11px 0;
+    transition: background 0.3s ease;
+  }
+
+  .btn-gold:hover {
+    background-color: var(--accent-gold-hover);
+    color: #000000;
+  }
+
+  .border-end-custom {
+    border-right: 1px solid #333333;
+  }
+
+  @media (max-width: 768px) {
+    .border-end-custom {
+      border-right: none;
+    }
+  }
+
+  /* Room Cards */
+  .section-desc {
+    color: var(--text-muted);
+    max-width: 650px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .room-card {
+    background: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .room-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-gold);
+  }
+
+  .room-img-wrapper {
+    position: relative;
+    height: 220px;
+  }
+
+  .room-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .badge-gold {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--accent-gold);
+    color: #000000;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-family: var(--font-body);
+    letter-spacing: 1px;
+  }
+
+  .gold-text {
+    color: var(--accent-gold);
+  }
+
+  .room-spec-text {
+    color: #e0e0e0 !important;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+  }
+
+  /* About Section */
+  .about-img-box img {
+    border: 1px solid var(--border-color);
+  }
+
+  .gold-badge-floating {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background-color: var(--accent-gold);
+    color: #000000;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  /* Facilities */
+  .facility-card {
+    background: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .facility-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-3px);
+  }
+
+  .facility-icon {
+    color: var(--accent-gold);
+    font-size: 1.8rem;
+  }
+</style>
 
 <div class="landing-page luxury-theme">
 
@@ -37,7 +277,7 @@
             </select>
           </div>
           <div class="col-md-2 col-12">
-            <button type="submit" class="btn btn-gold w-100 py-2">BOOK NOW</button>
+            <button type="submit" class="btn btn-gold w-100">BOOK NOW</button>
           </div>
         </form>
       </div>
@@ -48,6 +288,7 @@
   <section class="rooms-section py-5">
     <div class="container text-center py-4">
       <span class="gold-subtitle text-uppercase">ROYELLA'S ROOMS & SUITES</span>
+      <h2 class="text-white fw-bold my-2" style="font-size: 2.6rem;">Luxury Rooms & Suites</h2>
       <p class="section-desc mx-auto mb-5">Proactively morph optimal infrastructures rather than accurate expertise. Intrinsically progressive resources rather than resource-leveling.</p>
 
       <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 g-4">
@@ -60,12 +301,12 @@
               <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Deluxe Family Room">
             </div>
             <div class="room-details text-start p-4">
-              <small class="gold-text text-uppercase fw-semibold">LUXURY ROOM</small>
-              <h4 class="text-white fw-bold my-2">Deluxe Family Rooms</h4>
-              <p class="text-muted fs-7">Size: 450 Sq.Ft / Rooms</p>
-              <hr class="border-gold opacity-25">
-              <div class="d-flex justify-content-between align-items-center text-muted fs-7">
-                <span><i class="fa-solid fa-bed me-1 gold-text"></i> 2 King Bed</span>
+              <small class="gold-text text-uppercase fw-semibold" style="letter-spacing: 1.5px; font-size: 0.75rem;">LUXURY ROOM</small>
+              <h4 class="text-white fw-bold my-2" style="font-size: 1.4rem;">Deluxe Family Rooms</h4>
+              <p class="room-spec-text mb-3">Size: 450 Sq.Ft / Rooms</p>
+              <hr class="border-secondary opacity-50">
+              <div class="d-flex justify-content-between align-items-center room-spec-text">
+                <span><i class="fa-solid fa-bed me-2 gold-text"></i>2 King Bed</span>
                 <span class="gold-text">★ ★ ★ ★ ★</span>
               </div>
             </div>
@@ -80,12 +321,12 @@
               <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Double Suite Rooms">
             </div>
             <div class="room-details text-start p-4">
-              <small class="gold-text text-uppercase fw-semibold">LUXURY ROOM</small>
-              <h4 class="text-white fw-bold my-2">Double Suite Rooms</h4>
-              <p class="text-muted fs-7">Size: 520 Sq.Ft / Rooms</p>
-              <hr class="border-gold opacity-25">
-              <div class="d-flex justify-content-between align-items-center text-muted fs-7">
-                <span><i class="fa-solid fa-bed me-1 gold-text"></i> 2 King Bed</span>
+              <small class="gold-text text-uppercase fw-semibold" style="letter-spacing: 1.5px; font-size: 0.75rem;">LUXURY ROOM</small>
+              <h4 class="text-white fw-bold my-2" style="font-size: 1.4rem;">Double Suite Rooms</h4>
+              <p class="room-spec-text mb-3">Size: 520 Sq.Ft / Rooms</p>
+              <hr class="border-secondary opacity-50">
+              <div class="d-flex justify-content-between align-items-center room-spec-text">
+                <span><i class="fa-solid fa-bed me-2 gold-text"></i>2 King Bed</span>
                 <span class="gold-text">★ ★ ★ ★ ★</span>
               </div>
             </div>
@@ -100,12 +341,12 @@
               <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Superior Bed Rooms">
             </div>
             <div class="room-details text-start p-4">
-              <small class="gold-text text-uppercase fw-semibold">LUXURY ROOM</small>
-              <h4 class="text-white fw-bold my-2">Superior Bed Rooms</h4>
-              <p class="text-muted fs-7">Size: 600 Sq.Ft / Rooms</p>
-              <hr class="border-gold opacity-25">
-              <div class="d-flex justify-content-between align-items-center text-muted fs-7">
-                <span><i class="fa-solid fa-bed me-1 gold-text"></i> 2 King Bed</span>
+              <small class="gold-text text-uppercase fw-semibold" style="letter-spacing: 1.5px; font-size: 0.75rem;">LUXURY ROOM</small>
+              <h4 class="text-white fw-bold my-2" style="font-size: 1.4rem;">Superior Bed Rooms</h4>
+              <p class="room-spec-text mb-3">Size: 600 Sq.Ft / Rooms</p>
+              <hr class="border-secondary opacity-50">
+              <div class="d-flex justify-content-between align-items-center room-spec-text">
+                <span><i class="fa-solid fa-bed me-2 gold-text"></i>2 King Bed</span>
                 <span class="gold-text">★ ★ ★ ★ ★</span>
               </div>
             </div>
@@ -131,22 +372,22 @@
         <div class="col-lg-6">
           <small class="gold-subtitle">LUXURY HOTEL AND RESORT</small>
           <h2 class="text-white fw-bold my-3 display-6">LUXURY BEST HOTEL IN CITY<br>CALIFORNIA, USA</h2>
-          <p class="text-muted leading-relaxed">
+          <p class="leading-relaxed" style="color: #d0d0d0; font-size: 0.92rem;">
             Rapidly build cross-platform intellectual capital after marketing models. Appropriately create interactive infrastructures after end-to-end services.
           </p>
 
           <div class="row g-4 my-3 text-center text-md-start">
             <div class="col-4">
-              <h2 class="gold-text fw-bold m-0">250+</h2>
-              <small class="text-muted fs-7">Luxury Rooms</small>
+              <h2 class="gold-text fw-bold m-0" style="font-size: 2.5rem;">250+</h2>
+              <small style="color: #ffffff; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.5px;">Luxury Rooms</small>
             </div>
             <div class="col-4">
-              <h2 class="gold-text fw-bold m-0">4.9</h2>
-              <small class="text-muted fs-7">Customer Rating</small>
+              <h2 class="gold-text fw-bold m-0" style="font-size: 2.5rem;">4.9</h2>
+              <small style="color: #ffffff; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.5px;">Customer Rating</small>
             </div>
             <div class="col-4">
-              <h2 class="gold-text fw-bold m-0">12k+</h2>
-              <small class="text-muted fs-7">Happy Customers</small>
+              <h2 class="gold-text fw-bold m-0" style="font-size: 2.5rem;">12k+</h2>
+              <small style="color: #ffffff; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.5px;">Happy Customers</small>
             </div>
           </div>
 
@@ -159,44 +400,44 @@
   <!-- HOTEL FACILITIES SECTION -->
   <section class="facilities-section py-5">
     <div class="container text-center py-4">
-      <h2 class="text-white fw-bold mb-2">HOTEL'S FACILITIES</h2>
+      <h2 class="text-white fw-bold mb-2" style="font-size: 2.6rem;">HOTEL'S FACILITIES</h2>
       <p class="section-desc mx-auto mb-5">Proactively morph optimal infrastructures rather than accurate expertise. Intrinsically progressive resources.</p>
 
       <div class="row row-cols-lg-6 row-cols-md-3 row-cols-2 g-3">
         <div class="col">
           <div class="facility-card p-4">
             <i class="fa-solid fa-bell-concierge facility-icon"></i>
-            <p class="text-white fs-7 m-0 mt-3">Room Service</p>
+            <p class="text-white m-0 mt-3 fw-semibold" style="font-size: 0.82rem; letter-spacing: 0.5px;">Room Service</p>
           </div>
         </div>
         <div class="col">
           <div class="facility-card p-4">
             <i class="fa-solid fa-wifi facility-icon"></i>
-            <p class="text-white fs-7 m-0 mt-3">Wi-Fi Internet</p>
+            <p class="text-white m-0 mt-3 fw-semibold" style="font-size: 0.82rem; letter-spacing: 0.5px;">Wi-Fi Internet</p>
           </div>
         </div>
         <div class="col">
           <div class="facility-card p-4">
             <i class="fa-solid fa-key facility-icon"></i>
-            <p class="text-white fs-7 m-0 mt-3">Smart Key</p>
+            <p class="text-white m-0 mt-3 fw-semibold" style="font-size: 0.82rem; letter-spacing: 0.5px;">Smart Key</p>
           </div>
         </div>
         <div class="col">
           <div class="facility-card p-4">
             <i class="fa-solid fa-square-parking facility-icon"></i>
-            <p class="text-white fs-7 m-0 mt-3">Free Parking</p>
+            <p class="text-white m-0 mt-3 fw-semibold" style="font-size: 0.82rem; letter-spacing: 0.5px;">Free Parking</p>
           </div>
         </div>
         <div class="col">
           <div class="facility-card p-4">
             <i class="fa-solid fa-person-swimming facility-icon"></i>
-            <p class="text-white fs-7 m-0 mt-3">Swimming Pool</p>
+            <p class="text-white m-0 mt-3 fw-semibold" style="font-size: 0.82rem; letter-spacing: 0.5px;">Swimming Pool</p>
           </div>
         </div>
         <div class="col">
           <div class="facility-card p-4">
             <i class="fa-solid fa-utensils facility-icon"></i>
-            <p class="text-white fs-7 m-0 mt-3">Restaurant</p>
+            <p class="text-white m-0 mt-3 fw-semibold" style="font-size: 0.82rem; letter-spacing: 0.5px;">Restaurant</p>
           </div>
         </div>
       </div>
